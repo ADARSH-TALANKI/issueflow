@@ -138,7 +138,7 @@ export default function App() {
         (!project || issue.project === project) &&
         (!priority || issue.priority === priority) &&
         (!assignee || owner(issue) === assignee) &&
-        [issue.title, issue.key, issue.description, issue.assignee]
+        [issue.title, issue.key, issue.description, issue.assignee, issue.resolution]
           .join(' ')
           .toLowerCase()
           .includes(query.trim().toLowerCase()),
