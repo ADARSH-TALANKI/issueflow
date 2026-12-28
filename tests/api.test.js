@@ -54,6 +54,14 @@ test('rejects missing, blank, oversized and invalid values without a write', asy
   }
   assert.equal(await Issue.countDocuments(), 0);
 });
+test('PATCH rejects a whitespace-only title without changing the title or version', async () => {
+  const issue = await sample();
+  const endpoint = url + '/' + issue._id;
+  await api.patch(endpoint).send({ title: '   ', version: issue.version }).expect(400);
+  const { body } = await api.get(endpoint).expect(200);
+  assert.equal(body.title, issue.title);
+  assert.equal(body.version, issue.version);
+});
 test('bad IDs, absent records, malformed JSON and unknown routes have clear errors', async () => {
   await api.get(url + '/invalid').expect(400);
   await api.get(url + '/000000000000000000000000').expect(404);
