@@ -90,6 +90,7 @@ enhance and test the application.
 Code0's restricted execution environment prevented the integration
 test from running directly inside the extension. I ran the tests
 independently in the VS Code terminal instead.
+[View development and verification screenshots](docs/evidence/README.md)
 
 ## Scope and limitations
 
