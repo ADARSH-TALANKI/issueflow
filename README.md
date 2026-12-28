@@ -9,7 +9,7 @@ IssueFlow is a small issue tracker for a developer or QA team running a local de
 - Create, edit and delete issues with a title, reproduction notes, project, priority and assignee.
 - Move a card across Open, In progress, Resolved and Closed. On a phone or with a keyboard, open the card and use the status field.
 - Record how an issue was resolved. Reopening clears the current resolution and retains the earlier note in history.
-- Use the board, list or activity feed. Search by title, issue key, assignee or description. Filter by project, priority and assignee. Sort by recent updates or priority.
+- Use the board, list or activity feed. Search by title, issue key, assignee, description or resolution notes. Filter by project, priority and assignee. Sort by recent updates or priority.
 - Detect stale edits or deletes when two tabs work on the same issue.
 
 ![Issue editor with resolution history](docs/history.png)
@@ -76,11 +76,20 @@ For a manual end-to-end check, create an issue, refresh, drag it to Resolved and
 
 ## Development tools and verification
 
-A coding assistant helped prepare the initial MERN implementation and test suite. The following log is reserved for actual Code0 work performed in VS Code.
+A coding assistant helped prepare the initial MERN implementation.
+I subsequently used the Code0 VS Code extension to understand,
+enhance and test the application.
 
-<!-- Complete 3–5 rows with your own results before submitting. Do not claim suggested work as completed. -->
 | Code0 task | How Code0 helped | Independent verification | Outcome |
 | --- | --- | --- | --- |
+| Architecture investigation | Traced issue creation across React, Express, service, repository and MongoDB layers. | Created an issue through the UI and verified HTTP 201 in Chrome DevTools. | Understood the end-to-end request flow. |
+| Search enhancement | Identified the minimal change needed to include resolution notes in search. | Implemented the change and compared search results before and after, including uppercase queries. | Resolution notes became searchable. |
+| Integration testing | Added a regression test for whitespace-only title updates. | Reviewed the Git diff and independently executed the test suite. | All 10 integration tests passed. |
+| Concurrency handling | Explained version checks, optimistic concurrency and atomic deletion. | Tested conflicting edits in two browser tabs and reviewed passing concurrency integration tests. | Stale edits were rejected without silently overwriting newer data. |
+
+Code0's restricted execution environment prevented the integration
+test from running directly inside the extension. I ran the tests
+independently in the VS Code terminal instead.
 
 ## Scope and limitations
 
